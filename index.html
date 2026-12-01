@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job Application Basics</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>
+.rtbody{margin:0;background:#f2eff6}
+.rt{--ink:#1f1830;--purple:#5b3491;--orange:#e8731c;--odark:#a9500f;--soft:#fff4e8;--bg:#f2eff6;--line:#d8cfe5;--muted:#5e5374;--good:#1f7a45;--bad:#b3261e;font-family:'Atkinson Hyperlegible',Verdana,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;padding:14px;font-size:20px;line-height:1.4}
+.rt *{box-sizing:border-box}
+.rt.sz-xl{font-size:24px}.rt.sz-huge{font-size:28px}
+.rt .wrap{max-width:1150px;margin:0 auto}
+.rt .box{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.rt h1,.rt h2,.rt h3{color:var(--purple);margin:0 0 6px;line-height:1.2}
+.rt h1{font-size:1.5em}.rt h2{font-size:1.25em}.rt h3{font-size:1.05em}
+.rt h1:focus,.rt h2:focus{outline:none}
+.rt p{margin:6px 0}
+.rt .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rt .between{justify-content:space-between;flex-wrap:nowrap}
+.rt .muted{color:var(--muted)}
+.rt .note{color:var(--muted);font-size:.9em}
+.rt .btn{font:inherit;font-weight:700;min-height:54px;padding:8px 20px;border-radius:12px;border:2px solid var(--purple);background:#fff;color:var(--purple);cursor:pointer}
+.rt .btn.main{background:var(--odark);border-color:var(--odark);color:#fff}
+.rt .btn.big{font-size:1.15em;min-height:62px;padding:8px 30px}
+.rt .btn:disabled{opacity:.45;cursor:not-allowed}
+.rt button:focus-visible,.rt input:focus-visible{outline:4px solid #f5b400;outline-offset:2px}
+.rt .spk{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:22px;cursor:pointer;line-height:1}
+.rt .lbl{display:block;font-weight:700;margin:12px 0 4px}
+.rt .ans{font:inherit;font-size:1.15em;font-weight:700;width:100%;min-height:60px;padding:8px 12px;border:3px solid var(--purple);border-radius:10px;background:#fff;color:var(--ink);font-family:Verdana,'Atkinson Hyperlegible',sans-serif}
+.rt .ans:disabled{background:#e6f4ec;border-color:var(--good);color:var(--ink);opacity:1}
+.rt .err{color:var(--bad);font-weight:700}
+.rt ol.lvlist li{margin:4px 0}
+.rt .prog{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px}
+.rt .dots{display:flex;flex-wrap:wrap;gap:5px}
+.rt .dot{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block}
+.rt .dot.done{background:var(--good)}.rt .dot.now{background:var(--orange);box-shadow:0 0 0 2px var(--odark)}
+.rt .timer{font-variant-numeric:tabular-nums;font-family:Verdana,sans-serif;color:var(--muted)}
+.rt .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
+.rt .grid1{display:block;max-width:760px}
+@media(max-width:820px){.rt .grid2{grid-template-columns:1fr}}
+.rt .idcard{border:3px solid var(--purple);border-radius:14px;background:#fff;overflow:hidden;margin-bottom:14px}
+.rt .idcard .hd{background:var(--purple);color:#fff;padding:6px 8px 6px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rt .idcard .hd .spk{width:42px;height:42px;font-size:19px}
+.rt .idcard dl{margin:0;padding:6px 10px}
+.rt .idcard .ln{display:grid;grid-template-columns:8.2em 1fr;gap:8px;padding:5px 6px;border-bottom:1px dashed var(--line)}
+.rt .idcard .ln:last-child{border-bottom:0}
+.rt .idcard dt{color:var(--muted);font-weight:700;font-size:.9em}
+.rt .idcard dd{margin:0;font-weight:700;font-family:Verdana,'Atkinson Hyperlegible',sans-serif;font-size:.95em}
+.rt .glow{background:#fff1c2!important;box-shadow:0 0 0 4px #f5b400;border-radius:8px}
+.rt .q{font-weight:700;font-size:1.1em;margin:0}
+.rt .chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.rt .chip{font:inherit;font-weight:700;min-height:58px;min-width:120px;padding:8px 16px;border-radius:12px;border:3px solid var(--purple);background:#fff;color:var(--ink);cursor:pointer;font-family:Verdana,'Atkinson Hyperlegible',sans-serif;font-size:.95em}
+.rt .chip.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through;background:#fdeceb;opacity:1}
+.rt .chip.yes{border-color:var(--good);background:#e6f4ec;color:var(--ink);opacity:1}
+.rt .kb{display:flex;flex-direction:column;gap:6px;margin-top:10px;background:#f6f3fb;border-radius:12px;padding:8px}
+.rt .kb .kr{display:flex;gap:6px;justify-content:center}
+.rt .key{font:inherit;font-weight:700;flex:0 1 52px;min-width:0;min-height:52px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0 4px;font-family:Verdana,sans-serif;font-size:.85em}
+.rt .key.wide{flex:0 1 220px}
+.rt .key.txt{flex:0 1 110px;font-family:inherit}
+.rt .kb.num .key{flex:0 1 90px;min-height:58px;font-size:1em}
+@media(max-width:560px){.rt .kb{padding:5px}.rt .kb .kr{gap:3px}.rt .key{min-height:48px;font-size:.75em}}
+.rt .availwrap{overflow-x:auto;margin:10px 0}
+.rt table.avail{border-collapse:separate;border-spacing:4px}
+.rt table.avail th{font-size:.85em;text-align:center;color:var(--muted);padding:0 4px}
+.rt table.avail th[scope=row]{text-align:left;color:var(--ink)}
+.rt .cell{width:100%;min-width:64px;min-height:50px;border-radius:10px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--good);cursor:pointer;font-size:1.1em}
+.rt .cell.on{background:#e6f4ec;border-color:var(--good)}
+.rt .cell:disabled{cursor:default;opacity:1}
+.rt .fb{border-radius:12px;padding:10px 12px;border:2px solid;display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.rt .fb .ic{font-size:1.2em;font-weight:700;flex:none;width:1.4em;text-align:center}
+.rt .fb .grow{flex:1}
+.rt .fb.good{border-color:var(--good);background:#e6f4ec}
+.rt .fb.bad{border-color:var(--bad);background:#fdeceb}
+.rt .fb.info{border-color:#c9a400;background:#fff8d6}
+.rt .tools{margin-top:12px}
+.rt .form h3{text-align:center;letter-spacing:1px}
+.rt .fr{display:grid;grid-template-columns:9.5em 1fr;gap:8px;align-items:center;padding:3px 0}
+.rt .fl{font-weight:700;font-size:.85em;color:var(--muted)}
+.rt .fv{min-height:42px;border:2px solid var(--line);border-radius:8px;padding:5px 10px;background:#fbfaff;font-weight:700;font-family:Verdana,'Atkinson Hyperlegible',sans-serif;font-size:.85em;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rt .fr.cur .fv{border-color:var(--orange);background:var(--soft);border-width:3px}
+.rt .fr.cur .fl{color:var(--odark)}
+.rt .fr.done .fv{border-color:var(--good)}
+.rt .fv .ok{color:var(--good)}
+.rt .score{font-size:1.8em;font-weight:700;color:var(--purple);font-variant-numeric:tabular-nums}
+.rt .sumlist li{margin:4px 0}
+.rt pre.rep{white-space:pre-wrap;word-break:break-all;background:#f6f3fb;border-radius:10px;padding:10px;font-size:.7em}
+.rt .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:560px){.rt{padding:8px}.rt .fr{grid-template-columns:1fr;gap:2px}.rt .idcard .ln{grid-template-columns:1fr;gap:0}.rt .box{padding:12px}.rt .cell{min-width:48px}}
+</style></head><body class="rtbody"><div id="app"></div><script>(function jobRuntime(CFG){
+'use strict';
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var TIMES=['Morning','Afternoon','Evening'];
+var FD={};(CFG.fieldDefs||[]).forEach(function(f){FD[f.k]=f;});
+var AV=CFG.avail||{};
+var CARD=[['name','Name'],['street','Street address'],['city','City'],['state','State'],['zip','ZIP code'],['phone','Phone'],['avail','Can work'],['ecName','Reference'],['ecRel','Relationship'],['ecPhone','Reference phone']];
+var STATE_LIST='alabama al,alaska ak,arizona az,arkansas ar,california ca,colorado co,connecticut ct,delaware de,florida fl,georgia ga,hawaii hi,idaho id,illinois il,indiana in,iowa ia,kansas ks,kentucky ky,louisiana la,maine me,maryland md,massachusetts ma,michigan mi,minnesota mn,mississippi ms,missouri mo,montana mt,nebraska ne,nevada nv,new hampshire nh,new jersey nj,new mexico nm,new york ny,north carolina nc,north dakota nd,ohio oh,oklahoma ok,oregon or,pennsylvania pa,rhode island ri,south carolina sc,south dakota sd,tennessee tn,texas tx,utah ut,vermont vt,virginia va,washington wa,west virginia wv,wisconsin wi,wyoming wy,district of columbia dc';
+var STATES={},ABBRS={};
+STATE_LIST.split(',').forEach(function(s){var w=s.split(' '),ab=w.pop();STATES[w.join(' ')]=ab;ABBRS[ab]=1;});
+var ABBR={street:'st',avenue:'ave',road:'rd',drive:'dr',lane:'ln',court:'ct',boulevard:'blvd',place:'pl',circle:'cir',north:'n',south:'s',east:'e',west:'w',apartment:'apt'};
+var REL={mom:'mother',dad:'father',grandma:'grandmother',grandpa:'grandfather'};
+function digits(s){return String(s==null?'':s).replace(/\D/g,'');}
+function ph10(s){var d=digits(s);if(d.length===11&&d.charAt(0)==='1')d=d.slice(1);return d;}
+function fmtPhone(s){var d=ph10(s);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):String(s==null?'':s).trim();}
+function rng(seed){var a=(seed>>>0)||1;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function shuffle(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function slots(p){var a=p&&AV[p.avail];return a?a.slots.slice():[];}
+function availText(p){var a=p&&AV[p.avail];return a?a.text:'';}
+function availSummary(sel){var list=Array.isArray(sel)?sel:Object.keys(sel||{});var on={};list.forEach(function(s){on[s]=1;});
+  var groups=[],gi={};DAYS.forEach(function(d){var ts=[];TIMES.forEach(function(t,i){if(on[d+'-'+i])ts.push(t);});if(!ts.length)return;var key=ts.join(', ');if(gi[key]==null){gi[key]=groups.length;groups.push({t:key,d:[]});}groups[gi[key]].d.push(d);});
+  return groups.map(function(g){return g.d.join(', ')+': '+g.t;}).join('; ');}
+function slotName(s){var x=s.split('-');return DAYN[DAYS.indexOf(x[0])]+' '+TIMES[+x[1]].toLowerCase();}
+function val(p,k){if(!p)return '';
+  switch(k){
+    case 'name':return (String(p.first||'')+' '+String(p.last||'')).trim();
+    case 'phone':case 'ecPhone':return fmtPhone(p[k]);
+    case 'avail':return availText(p);
+    case 'ecFirst':return String(p.ecName||'').trim().split(/\s+/)[0]||'';
+    case 'ecLast':var w=String(p.ecName||'').trim().split(/\s+/);return w.length>1?w[w.length-1]:'';
+    default:return String(p[k]==null?'':p[k]).trim();
+  }}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim().split(' ').map(function(w){return ABBR[w]||REL[w]||w;}).join(' ');}
+function stateKey(s){var n=norm(s);return STATES[n]||n;}
+function same(k,a,b){
+  if(k==='phone'||k==='ecPhone'){var x=ph10(a),y=ph10(b);return x.length>0&&x===y;}
+  if(k==='zip'){var z=digits(b);return z.length>0&&digits(a).slice(0,5)===z.slice(0,5)&&!/[a-z]/i.test(a);}
+  if(k==='state')return stateKey(a)===stateKey(b)&&norm(b)!=='';
+  return norm(b)!==''&&norm(a)===norm(b);}
+var TWINS={first:['last','ecFirst'],last:['first','ecLast'],street:['city'],city:['street'],state:[],zip:[],phone:['ecPhone'],ecName:['name','ecFirst'],ecRel:[],ecPhone:['phone']};
+function bank(p,k,n,r,others){
+  var right=val(p,k),out=[{v:right,ok:true}],seen={};
+  function key(v){return (k==='phone'||k==='ecPhone'||k==='zip')?digits(v):(k==='state'?stateKey(v):norm(v));}
+  seen[key(right)]=1;
+  function add(v,src){if(out.length>=n||!v)return;var kk=key(v);if(!kk||seen[kk])return;seen[kk]=1;out.push({v:v,ok:false,src:src});}
+  shuffle(TWINS[k]||[],r).slice(0,1).forEach(function(t){add(val(p,t),t);});
+  if(k==='state')shuffle(['MA','MN','MO','OH','IN','WI'],r).slice(0,2).forEach(function(v){add(v,'ostate');});
+  if(k==='zip'){var z=digits(p.zip);if(z.length===5)add(z.slice(0,3)+z.charAt(4)+z.charAt(3),'swap');}
+  shuffle(others||[],r).forEach(function(o){if(o!==p)add(val(o,k),'other');});
+  (TWINS[k]||[]).forEach(function(t){add(val(p,t),t);});
+  if(k==='state')['MA','MN','MO','OH'].forEach(function(v){add(v,'ostate');});
+  return shuffle(out,r);}
+if(CFG.__lib)return {val:val,fmtPhone:fmtPhone,digits:digits,rng:rng,shuffle:shuffle,bank:bank,slots:slots,availText:availText,availSummary:availSummary,CARD:CARD,DAYS:DAYS,DAYN:DAYN,TIMES:TIMES,norm:norm,same:same};
+
+/* ---------------- learner UI ---------------- */
+var D=document,W=window;
+var friendly=CFG.look!=='adult';
+function E(s){return friendly?s:'';}
+var EMOJI_RE=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{2190}-\u{21FF}\u{FE0F}\u{200D}]/gu;
+function words(t){
+  function sp(s){return s.split('').join(' ');}
+  t=String(t==null?'':t).replace(EMOJI_RE,' ');
+  t=t.replace(/\(?(\d{3})\)?[\s.\-]*(\d{3})[\s.\-]*(\d{4})/g,function(m,a,b,c){return sp(a)+', '+sp(b)+', '+sp(c)+',';});
+  t=t.replace(/\b(\d{5})\b/g,function(m,a){return sp(a);});
+  t=t.replace(/\bMI\b/g,'M I').replace(/\bZIP\b/g,'zip').replace(/[–—]/g,' to ').replace(/[·•|_]/g,' ').replace(/\s+/g,' ');
+  return t.trim();}
+var HAS=('speechSynthesis' in W);
+function stopTalk(){if(HAS){try{W.speechSynthesis.cancel();}catch(e){}}}
+function say(t){if(!HAS||CFG.read==='off')return;try{W.speechSynthesis.cancel();var u=new W.SpeechSynthesisUtterance(words(t));u.rate=+CFG.rate||0.85;u.lang='en-US';W.speechSynthesis.speak(u);}catch(e){}}
+function h(tag,props){var el=D.createElement(tag);
+  if(props)for(var k in props){var v=props[k];if(v==null||v===false)continue;
+    if(k==='class')el.className=v;else if(k.slice(0,2)==='on'&&typeof v==='function')el.addEventListener(k.slice(2),v);
+    else if(k==='value')el.value=v;else el.setAttribute(k,v===true?'':v);}
+  for(var i=2;i<arguments.length;i++)add(el,arguments[i]);
+  return el;
+  function add(e,c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(function(x){add(e,x);});return;}e.appendChild(typeof c==='object'?c:D.createTextNode(String(c)));}}
+var host=D.getElementById('app');if(!host){host=D.createElement('div');host.id='app';D.body.appendChild(host);}
+var root=h('div',{class:'rt sz-'+(CFG.size||'large')}),main=h('div',{class:'wrap'}),live=h('div',{class:'sr','aria-live':'polite'});
+root.appendChild(main);root.appendChild(live);host.appendChild(root);
+function tell(t){live.textContent=String(t).replace(EMOJI_RE,'');if(CFG.read==='auto')say(t);}
+function spk(t,label){if(CFG.read==='off')return null;return h('button',{type:'button',class:'spk','aria-label':'Read aloud'+(label?': '+label:''),title:'Read aloud',onclick:function(){say(typeof t==='function'?t():t);}},'🔊');}
+function lower(s){return /^ZIP/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);}
+function cardLabel(k){var c=FD[k]?FD[k].card:k;for(var i=0;i<CARD.length;i++)if(CARD[i][0]===c)return '"'+CARD[i][1]+'"';return k;}
+function plabel(k,p){var m={name:p.first+"'s full name",ecFirst:"the reference's first name",ecLast:"the reference's last name",phone:p.first+"'s own phone number",ecPhone:"the reference's phone number",ecName:"the reference's name",first:'the first name',last:'the last name',street:'the street address',city:'the city',state:'the state',zip:'the ZIP code',ecRel:'the relationship'};return m[k]||k;}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];}for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));return d[m][n];}
+
+var INFO={
+  wb:{title:'Word bank',short:'Read the About me card. Tap the right answer for each box.',dir:'Read the About me card. For each box on the job application, tap the right answer.',note:'Tip: Some choices are on the card, but they go in a different box. Read the card labels.'},
+  type:{title:'Type it in',short:'Read the About me card. Type each answer.',dir:'Read the About me card. Type each answer in the box. Then tap Check.',note:'Tip: Spelling and numbers count. Capital letters do not.'},
+  own:{title:'About you',short:'Fill in the job application about you.',dir:'Fill in the job application about you. Type your own information. Then tap Check.',note:'Your answers stay on this computer. Only your score is sent to staff.'}};
+var OWNQ={first:'Type your first name.',last:'Type your last name.',street:'Type your street address.',city:'Type the city you live in.',state:'Type your state.',zip:'Type your ZIP code.',phone:'Type your phone number.',avail:'Tap the days and times you can work. Then tap Check.',ecName:'Who can tell a boss you are a good worker? Type their full name.',ecRel:'How do they know you? Type it, like Teacher, Job coach or Former boss.',ecPhone:"Type your reference's phone number."};
+var OWNHINT={first:'Your first name is the name people call you.',last:'Your last name is your family name.',street:'Your street address is the number of your home and the name of your street.',city:'Type the city or town where you live.',state:'You can type the short way, like MI, or the long way, like Michigan.',zip:'Your ZIP code has 5 numbers. It is on your mail.',phone:'Type all 10 numbers. Start with the area code.',avail:'Think about when you can get to work. Tap a box to pick it. Tap it again to take it off.',ecName:'A reference is someone who has seen you work or learn, like a teacher, job coach or past boss. Not family. Ask them first!',ecRel:'This is how they know you. For example: Teacher, Job coach, Former boss, Coworker, Coach.',ecPhone:'Type all 10 numbers of their phone. It is not your own phone number.'};
+
+var S={screen:'start',name:'',li:0,L:[],t0:0,t1:0,focus:null,newScreen:false,err:''};
+var LKEY={wb:'L1',type:'L2',own:'L3'};
+var FAMILY={};'mother father mom dad parent parents sister brother sibling aunt uncle grandmother grandfather grandma grandpa cousin wife husband spouse son daughter stepmom stepdad stepmother stepfather stepsister stepbrother niece nephew girlfriend boyfriend fiance fiancee'.split(' ').forEach(function(w){FAMILY[w]=1;});
+function fresh(){
+  var r=Math.random,ppl=shuffle((CFG.people||[]).filter(function(p){return p&&p.first;}),r),pi=0;
+  function nextP(){var p=ppl[pi%ppl.length];pi++;return p;}
+  S.L=[];
+  ['wb','type','own'].forEach(function(key){
+    if(!CFG.levels||!CFG.levels[key])return;
+    if(key!=='own'&&!ppl.length)return;
+    var nForms=key==='own'?1:Math.max(1,Math.min(3,+(key==='wb'?CFG.wbForms:CFG.typeForms)||1));
+    var lv={key:key,forms:[],vals:[],items:[],idx:0,misses:0,hints:0,shown:0};
+    for(var f=0;f<nForms;f++){var p=key==='own'?null:nextP();lv.forms.push(p);lv.vals.push({});
+      (CFG.fields||[]).forEach(function(k){var it={f:k,form:f,tries:0,hints:0,shown:false,ok:false,cur:'',sel:{},wrong:{},msg:null,glow:false};
+        if(key==='wb'&&k!=='avail')it.bank=bank(p,k,+CFG.wbBank||3,r,ppl);
+        lv.items.push(it);});}
+    if(lv.items.length)S.L.push(lv);});}
+function curLv(){return S.L[S.li];}
+function curIt(){var lv=curLv();return lv.items[lv.idx];}
+function lvTitle(i){var lv=S.L[i];return (S.L.length>1?'Level '+(i+1)+' of '+S.L.length+': ':'')+INFO[lv.key].title;}
+function qText(lv,it){var p=lv.forms[it.form],L=FD[it.f].label;
+  if(lv.key==='own')return OWNQ[it.f]||('Type your '+lower(L)+'.');
+  if(it.f==='avail')return 'Tap the days and times '+p.first+' can work. Then tap Check.';
+  return lv.key==='wb'?'Which one is the '+lower(L)+'?':'Type the '+lower(L)+'.';}
+function clock(){var s=Math.max(0,Math.round(((S.t1||Date.now())-S.t0)/1000));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+
+function render(){
+  var k=S.focus;main.textContent='';
+  ({start:viewStart,level:viewLevel,between:viewBetween,finish:viewFinish})[S.screen]();
+  var el=k?main.querySelector('[data-k="'+k+'"]'):null;
+  if(el&&!el.disabled)el.focus();
+  else if(S.newScreen||k){var hh=main.querySelector('h1,h2');if(hh){hh.setAttribute('tabindex','-1');hh.focus();}}
+  S.newScreen=false;S.focus=null;}
+
+function viewStart(){
+  if(!S.L.length){main.appendChild(h('div',{class:'box'},h('h1',null,CFG.title),h('p',null,'This activity has no levels or practice people turned on. Ask staff for help.')));return;}
+  var own=S.L.some(function(l){return l.key==='own';});
+  var intro=CFG.title+'. '+CFG.directions+' You will do '+S.L.length+(S.L.length===1?' level.':' levels.');
+  main.appendChild(h('div',{class:'box'},
+    h('div',{class:'row between'},h('h1',null,E('📝 ')+CFG.title),spk(intro,'directions')),
+    h('p',null,CFG.directions),
+    h('p',null,'You will do '+(S.L.length===1?'1 level':S.L.length+' levels')+':'),
+    h('ol',{class:'lvlist'},S.L.map(function(lv){return h('li',null,h('strong',null,INFO[lv.key].title+': '),INFO[lv.key].short);})),
+    own?h('p',{class:'note'},'In About you, your answers stay on this computer. Only your score is sent to staff.'):null,
+    h('label',{for:'nm',class:'lbl'},'Your name'),
+    h('input',{id:'nm','data-k':'nm',class:'ans',value:S.name,autocomplete:'off',oninput:function(e){S.name=e.target.value;},onkeydown:function(e){if(e.key==='Enter'){e.preventDefault();start();}}}),
+    S.err?h('p',{class:'err'},S.err):null,
+    h('div',{class:'row',style:'margin-top:14px'},h('button',{type:'button',class:'btn main big','data-k':'go',onclick:start},'Start'+E(' ➜')))));}
+function start(){
+  S.name=String(S.name||'').trim();
+  if(!S.name){S.err='Type your name first.';S.focus='nm';render();tell(S.err);return;}
+  S.err='';S.li=0;S.t0=Date.now();S.t1=0;S.screen='level';S.newScreen=true;render();
+  tell(lvTitle(0)+'. '+INFO[S.L[0].key].dir+' '+qText(S.L[0],S.L[0].items[0]));}
+
+function dots(lv){return h('div',{class:'dots','aria-hidden':'true'},lv.items.map(function(it,i){return h('span',{class:'dot'+(i<lv.idx||(i===lv.idx&&(it.ok||it.shown))?' done':'')+(i===lv.idx?' now':'')});}));}
+function cardView(p,it){var gl=it&&it.glow?FD[it.f].card:null;
+  var txt='About me. '+CARD.map(function(c){return c[1]+': '+val(p,c[0]);}).join('. ');
+  return h('div',{class:'idcard'},h('div',{class:'hd'},h('span',null,E('🪪 ')+'About me'),spk(txt,'About me card')),
+    h('dl',null,CARD.map(function(c){return h('div',{class:'ln'+(gl===c[0]?' glow':'')},h('dt',null,c[1]),h('dd',null,val(p,c[0])));})));}
+function formView(lv,it){var vals=lv.vals[it.form];
+  return h('div',{class:'box form'},h('h3',null,'JOB APPLICATION'),
+    (CFG.fields||[]).map(function(k){var cur=k===it.f,v=vals[k],has=v!=null&&v!=='';
+      return h('div',{class:'fr'+(cur?' cur':'')+(has?' done':'')},h('div',{class:'fl'},FD[k].label),
+        h('div',{class:'fv'},h('span',null,has?v:(cur?'?':'')),has?h('span',{class:'ok','aria-label':'done'},'✓'):null));}));}
+function viewLevel(){
+  var lv=curLv(),it=curIt(),p=lv.forms[it.form];
+  main.appendChild(h('div',{class:'box'},
+    h('div',{class:'row between'},h('h2',null,lvTitle(S.li)),spk(INFO[lv.key].dir,'directions')),
+    h('p',{class:'note'},INFO[lv.key].note),
+    h('div',{class:'prog'},dots(lv),h('span',{class:'muted'},'Item '+(lv.idx+1)+' of '+lv.items.length+(lv.forms.length>1?' · Application '+(it.form+1)+' of '+lv.forms.length:'')),
+      CFG.timer?h('span',{class:'timer',id:'tmr','aria-label':'Time'},E('⏱ ')+clock()):null)));
+  var ask=askView(lv,it,p),form=formView(lv,it);
+  if(lv.key==='own')main.appendChild(h('div',{class:'grid1'},ask,form));
+  else main.appendChild(h('div',{class:'grid2'},h('div',null,cardView(p,it)),h('div',null,ask,form)));}
+function askView(lv,it,p){
+  var q=qText(lv,it),done=it.ok||it.shown;
+  var box=h('div',{class:'box ask'},h('div',{class:'row between'},h('p',{class:'q',id:'q'},q),spk(q,'question')));
+  if(it.f==='avail')box.appendChild(availGrid(lv,it,p,done));
+  else if(lv.key==='wb')box.appendChild(chipsView(it,done));
+  else box.appendChild(typeView(it,done));
+  if(it.msg)box.appendChild(fbView(it.msg));
+  box.appendChild(toolsView(lv,it,done));
+  return box;}
+function chipsView(it,done){
+  return h('div',{class:'chips',role:'group','aria-labelledby':'q'},it.bank.map(function(c,i){var wrong=it.wrong[i],right=done&&c.ok;
+    return h('button',{type:'button',class:'chip'+(wrong?' no':'')+(right?' yes':'')+(it.glow&&c.ok&&!done?' glow':''),'data-k':'chip'+i,disabled:(wrong||done)?true:null,'aria-label':c.v+(wrong?', not right':'')+(right?', correct':''),onclick:function(){pick(i);}},(wrong?'✗ ':right?'✓ ':'')+c.v);}));}
+function typeView(it,done){
+  var k=it.f,numeric=(k==='zip'||k==='phone'||k==='ecPhone'),useKb=CFG.kb!=='none';
+  var inp=h('input',{class:'ans',type:'text','data-k':'ans',id:'ans',value:it.cur,autocomplete:'off',autocapitalize:'words',spellcheck:'false',
+    inputmode:useKb?'none':(numeric?'tel':'text'),'aria-labelledby':'q',disabled:done?true:null,
+    oninput:function(e){it.cur=e.target.value;},onkeydown:function(e){if(e.key==='Enter'){e.preventDefault();check();}}});
+  var wrap=h('div',{style:'margin-top:10px'},inp);
+  if(!done&&useKb)wrap.appendChild(keyboard(inp,it,numeric));
+  return wrap;}
+function keyboard(inp,it,numeric){
+  var rows=numeric?[['1','2','3'],['4','5','6'],['7','8','9'],['-','0']]:
+    (CFG.kb==='abc'?['1234567890','ABCDEFG','HIJKLMN','OPQRSTU','VWXYZ']:['1234567890','QWERTYUIOP','ASDFGHJKL','ZXCVBNM']).map(function(s){return s.split('');});
+  function ins(ch){var v=inp.value,s=inp.selectionStart,e=inp.selectionEnd;if(s==null||D.activeElement!==inp){s=e=v.length;}
+    if(/[A-Z]/.test(ch)){var prev=v.slice(0,s);ch=(prev===''||/[\s\-']$/.test(prev))?ch:ch.toLowerCase();}
+    inp.value=v.slice(0,s)+ch+v.slice(e);var c=s+ch.length;inp.focus();try{inp.setSelectionRange(c,c);}catch(x){}it.cur=inp.value;}
+  function back(){var v=inp.value,s=inp.selectionStart,e=inp.selectionEnd;if(s==null||D.activeElement!==inp){s=e=v.length;}if(s===e&&s>0)s--;
+    inp.value=v.slice(0,s)+v.slice(e);inp.focus();try{inp.setSelectionRange(s,s);}catch(x){}it.cur=inp.value;}
+  function key(lbl,fn,cls,aria){return h('button',{type:'button',class:'key'+(cls?' '+cls:''),'aria-label':aria||lbl,onpointerdown:function(e){e.preventDefault();},onmousedown:function(e){e.preventDefault();},onclick:fn},lbl);}
+  var kb=h('div',{class:'kb'+(numeric?' num':''),role:'group','aria-label':'On-screen keys'});
+  rows.forEach(function(r){kb.appendChild(h('div',{class:'kr'},r.map(function(ch){return key(ch,function(){ins(ch);},null,ch==='-'?'dash':ch);})));});
+  var last=h('div',{class:'kr'});
+  if(!numeric){last.appendChild(key('-',function(){ins('-');},null,'dash'));last.appendChild(key('.',function(){ins('.');},null,'period'));last.appendChild(key("'",function(){ins("'");},null,'apostrophe'));last.appendChild(key('Space',function(){ins(' ');},'wide','space'));}
+  last.appendChild(key('⌫',back,'txt','Delete one'));
+  last.appendChild(key('Clear',function(){inp.value='';it.cur='';inp.focus();},'txt','Clear the box'));
+  kb.appendChild(last);return kb;}
+function availGrid(lv,it,p,done){
+  var want={};if(p)slots(p).forEach(function(s){want[s]=1;});
+  return h('div',{class:'availwrap'},h('table',{class:'avail'},
+    h('thead',null,h('tr',null,h('th',null,h('span',{class:'sr'},'Day')),TIMES.map(function(tm){return h('th',{scope:'col'},tm);}))),
+    h('tbody',null,DAYN.map(function(dn,di){return h('tr',null,h('th',{scope:'row'},dn),TIMES.map(function(tm,ti){var id=DAYS[di]+'-'+ti,on=!!it.sel[id];
+      return h('td',null,h('button',{type:'button',class:'cell'+(on?' on':'')+(it.glow&&want[id]&&!done?' glow':''),'data-k':'c'+id,'aria-pressed':on?'true':'false','aria-label':dn+' '+tm.toLowerCase(),disabled:done?true:null,
+        onclick:function(){if(on)delete it.sel[id];else it.sel[id]=1;S.focus='c'+id;render();}},on?'✓':''));}));}))));}
+function fbView(m){var ic=m.t==='good'?(friendly?'⭐':'✓'):m.t==='bad'?'✗':(friendly?'💡':'i');
+  return h('div',{class:'fb '+m.t},h('span',{class:'ic','aria-hidden':'true'},ic),h('div',{class:'grow'},m.t==='bad'?h('strong',null,'Not yet. '):null,m.s),spk((m.t==='bad'?'Not yet. ':'')+m.s,'feedback'));}
+function toolsView(lv,it,done){
+  var last=lv.idx===lv.items.length-1;
+  if(done)return h('div',{class:'row tools'},h('button',{type:'button',class:'btn main big','data-k':'next',onclick:next},last?(S.li<S.L.length-1?'Finish this level':'Finish'):'Next'+E(' ➜')));
+  return h('div',{class:'row tools'},
+    (lv.key!=='wb'||it.f==='avail')?h('button',{type:'button',class:'btn main','data-k':'check',onclick:check},'✓ Check'):null,
+    it.f==='avail'?h('button',{type:'button',class:'btn','data-k':'clr',onclick:function(){it.sel={};it.msg=null;S.focus='clr';render();}},'Clear'):null,
+    CFG.hints?h('button',{type:'button',class:'btn','data-k':'hint',onclick:hint},E('💡 ')+'Hint'):null,
+    (CFG.showMe&&lv.key!=='own')?h('button',{type:'button',class:'btn','data-k':'show',onclick:showMe},E('👀 ')+'Show me'):null);}
+
+function praise(it){return friendly?(it.tries<=1&&!it.hints?'Great job!':'You got it!'):'Correct.';}
+function good(lv,it,display){it.ok=true;lv.vals[it.form][it.f]=display;
+  it.msg={t:'good',s:praise(it)+' '+FD[it.f].label+': '+display};S.focus='next';render();tell(it.msg.s);}
+function bad(lv,it,s,focus){lv.misses++;it.msg={t:'bad',s:s};S.focus=focus;render();tell('Not yet. '+s);}
+function pick(i){var lv=curLv(),it=curIt(),p=lv.forms[it.form],c=it.bank[i];if(it.ok||it.shown||it.wrong[i])return;it.tries++;
+  if(c.ok)return good(lv,it,c.v);
+  it.wrong[i]=1;var open=0;for(var j=0;j<it.bank.length;j++)if(!it.wrong[j]){open=j;break;}
+  var L=lower(FD[it.f].label),s;
+  if(c.src==='other')s="That is not on "+p.first+"'s card. Find "+cardLabel(it.f)+' on the card.';
+  else if(c.src==='ostate')s='That is a different state. Find "State" on the card.';
+  else if(c.src==='swap')s='Look closely. Two numbers are switched. Check each number on the card.';
+  else if(it.f==='ecName'&&c.src==='ecFirst')s='That is only the first name. This box needs the full name: first name and last name.';
+  else s='That is '+plabel(c.src,p)+'. This box needs the '+L+'.';
+  bad(lv,it,s,'chip'+open);}
+function typedWhy(it,p,raw){var k=it.f,L=lower(FD[k].label),i,o;
+  var keys=['name','first','last','street','city','state','zip','phone','ecName','ecFirst','ecLast','ecRel','ecPhone'];
+  if(k==='ecName'&&same('x',raw,val(p,'ecFirst')))return 'Type the full name: first name and last name.';
+  for(i=0;i<keys.length;i++){o=keys[i];if(o===k)continue;if(same(o==='ecPhone'?'ecPhone':o,raw,val(p,o)))return 'That is '+plabel(o,p)+'. This box needs the '+L+'.';}
+  if(k==='phone'||k==='ecPhone'){var d=digits(raw).length;if(d!==10&&d!==11)return 'A phone number has 10 numbers. You typed '+d+'. Look at '+cardLabel(k)+' on the card again.';}
+  if(k==='zip'&&digits(raw).length!==5)return 'A ZIP code has 5 numbers. You typed '+digits(raw).length+'.';
+  if(k==='state'&&norm(raw).length===2)return 'That is a different state. Look at "State" on the card.';
+  var a=norm(raw),b=norm(val(p,k));
+  if(k==='phone'||k==='ecPhone'||k==='zip')return 'Some numbers do not match. Look at '+cardLabel(k)+' on the card and check each number.';
+  var a2=String(raw).toLowerCase().replace(/\s+/g,' ').trim(),b2=val(p,k).toLowerCase();
+  if(b&&Math.min(lev(a,b),lev(a2,b2))<=Math.max(1,Math.floor(b2.length/5)))return 'Almost! Check the spelling. Look at '+cardLabel(k)+' on the card, one letter at a time.';
+  return 'That does not match the card. Find '+cardLabel(k)+' on the card.';}
+function ownWhy(k,raw,lv){var t=String(raw).trim(),d=digits(t),n=norm(t),vals=lv.vals[0];
+  switch(k){
+    case 'first':case 'last':case 'city':
+      if(/\d/.test(t))return (k==='city'?'A city name':'A name')+' uses letters, not numbers.';
+      if(!/[a-z]/i.test(t))return 'Use letters. Example: '+FD[k].ex+'.';return '';
+    case 'ecName':
+      if(/\d/.test(t))return 'A name uses letters, not numbers.';
+      if(n.split(' ').length<2)return 'Type their full name: first name and last name.';
+      if(vals.first&&vals.last&&n===norm(vals.first+' '+vals.last))return 'That is your own name. Your reference is a different person.';return '';
+    case 'street':if(!/\d/.test(t)||!/[a-z]/i.test(t))return 'A street address has a house number and a street name. Example: 412 Oak Street.';return '';
+    case 'state':return (STATES[n]||ABBRS[n])?'':'Type your state, like MI or Michigan.';
+    case 'zip':return ((d.length===5||d.length===9)&&!/[a-z]/i.test(t))?'':'A ZIP code has 5 numbers. You typed '+d.length+'.';
+    case 'phone':case 'ecPhone':
+      if(/[a-z]/i.test(t))return 'Use numbers only.';
+      if(ph10(t).length!==10)return 'A phone number has 10 numbers, with the area code. You typed '+d.length+'.';
+      if(k==='ecPhone'&&vals.phone&&ph10(vals.phone)===ph10(t))return 'That is your own phone number. Your reference needs their own number.';return '';
+    case 'ecRel':if(/\d/.test(t))return 'Use words, like Teacher, Job coach or Former boss.';
+      if(n.split(' ').some(function(w){return FAMILY[w];}))return 'Employers want a reference who is not family. Try a teacher, job coach, past boss, coworker or coach.';return '';}
+  return '';}
+function check(){var lv=curLv(),it=curIt();if(it.ok||it.shown)return;
+  if(it.f==='avail')return checkAvail(lv,it);
+  var raw=String(it.cur||'');
+  if(!raw.trim()){it.msg={t:'info',s:'The box is empty. '+(lv.key==='own'?OWNQ[it.f]:'Type the '+lower(FD[it.f].label)+'.')};S.focus='ans';render();tell(it.msg.s);return;}
+  it.tries++;
+  if(lv.key==='own'){var why=ownWhy(it.f,raw,lv);if(why)return bad(lv,it,why,'ans');
+    var disp=(it.f==='phone'||it.f==='ecPhone')?fmtPhone(raw):raw.trim().replace(/\s+/g,' ');return good(lv,it,disp);}
+  var p=lv.forms[it.form];
+  if(same(it.f,raw,val(p,it.f)))return good(lv,it,val(p,it.f));
+  bad(lv,it,typedWhy(it,p,raw),'ans');}
+function checkAvail(lv,it){var sel=Object.keys(it.sel);
+  if(!sel.length){it.msg={t:'info',s:'Tap at least one day and time first.'};S.focus='check';render();tell(it.msg.s);return;}
+  it.tries++;
+  if(lv.key==='own')return good(lv,it,availSummary(it.sel));
+  var p=lv.forms[it.form],want=slots(p),wm={};want.forEach(function(s){wm[s]=1;});
+  var miss=want.filter(function(s){return !it.sel[s];}),extra=sel.filter(function(s){return !wm[s];});
+  if(!miss.length&&!extra.length)return good(lv,it,availSummary(it.sel));
+  var m=[];
+  if(extra.length)m.push(p.first+' can not work '+slotName(extra[0])+(extra.length>1?' (and '+(extra.length-1)+' more you picked)':'')+'. Tap it again to take it off.');
+  if(miss.length)m.push('You still need '+miss.length+' more '+(miss.length===1?'time':'times')+'.');
+  m.push('The card says: '+availText(p)+'.');
+  bad(lv,it,m.join(' '),'check');}
+function hint(){var lv=curLv(),it=curIt(),p=lv.forms[it.form],s;if(it.ok||it.shown)return;
+  if(it.hints<2){it.hints++;lv.hints++;}
+  if(lv.key==='own'){
+    if(it.hints===1)s=OWNHINT[it.f];
+    else s=it.f==='avail'?'Morning is before lunch. Afternoon is after lunch. Evening is after dinner.':('Example: '+FD[it.f].ex+'. If you are not sure, ask staff for help.');}
+  else if(it.hints===1)s=FD[it.f].hint;
+  else{it.glow=true;s='Look at the yellow line on the card.';
+    if(it.f==='avail')s+=' The right boxes are glowing.';
+    else if(lv.key==='wb')s+=' The right answer is glowing too.';
+    else s+=' It starts with "'+val(p,it.f).charAt(0)+'".';}
+  it.msg={t:'info',s:s};S.focus='hint';render();tell(s);}
+function showMe(){var lv=curLv(),it=curIt(),p=lv.forms[it.form];if(it.ok||it.shown||lv.key==='own')return;
+  it.shown=true;lv.misses++;lv.shown++;it.glow=true;
+  if(it.f==='avail'){it.sel={};slots(p).forEach(function(s){it.sel[s]=1;});}
+  else if(lv.key==='type')it.cur=val(p,it.f);
+  var v=it.f==='avail'?availSummary(it.sel):val(p,it.f);
+  lv.vals[it.form][it.f]=v;
+  it.msg={t:'info',s:'Here is the answer: '+v+'. See where it is on the card.'};S.focus='next';render();tell(it.msg.s);}
+function next(){var lv=curLv();stopTalk();
+  if(lv.idx<lv.items.length-1){lv.idx++;S.newScreen=false;S.focus=null;render();
+    var q=main.querySelector('#q');if(q){q.setAttribute('tabindex','-1');q.focus();}
+    tell(qText(lv,curIt()));return;}
+  if(S.li<S.L.length-1){S.screen='between';S.newScreen=true;render();tell(lvTitle(S.li)+' done! Next: '+lvTitle(S.li+1)+'.');return;}
+  finish();}
+function viewBetween(){var nx=S.L[S.li+1];
+  main.appendChild(h('div',{class:'box'},
+    h('div',{class:'row between'},h('h2',null,E('⭐ ')+'Level '+(S.li+1)+' done!'),spk('Level '+(S.li+1)+' done! Next: '+lvTitle(S.li+1)+'. '+INFO[nx.key].dir,'next level')),
+    h('p',null,h('strong',null,'Next: '),lvTitle(S.li+1)),
+    h('p',null,INFO[nx.key].dir),
+    h('button',{type:'button',class:'btn main big','data-k':'go',onclick:function(){S.li++;S.screen='level';S.newScreen=true;render();tell(lvTitle(S.li)+'. '+INFO[curLv().key].dir+' '+qText(curLv(),curIt()));}},'Go'+E(' ➜'))));}
+
+/* ---------- finish + results ---------- */
+function hash(s){var x=0x811c9dc5;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0;}return x>>>0;}
+function b64(s){return btoa(unescape(encodeURIComponent(s)));}
+function itemLine(it,lv){var p=lv.forms[it.form],r;
+  if(it.shown)r='shown'+(it.tries?' after '+it.tries+(it.tries===1?' try':' tries'):'');
+  else if(it.tries<=1)r='first try';else r='after '+it.tries+' tries';
+  if(it.hints)r+=', '+it.hints+(it.hints===1?' hint':' hints');
+  return '  - '+FD[it.f].label+(p?' ('+p.first+' '+p.last+')':'')+': '+r;}
+function finish(){
+  S.t1=Date.now();var steps=0,misses=0;
+  S.L.forEach(function(lv){steps+=lv.items.length;misses+=lv.misses;});
+  var acc=Math.round(100*steps/Math.max(1,steps+misses)),secs=Math.round((S.t1-S.t0)/1000),at=new Date(S.t1).toISOString(),pr=+CFG.pass||80,pass=acc>=pr;
+  var pc='PRF-'+('00000000'+hash([S.name,acc,misses,secs,at,CFG.sig||''].join('|')).toString(16).toUpperCase()).slice(-8)+'-'+S.t1.toString(36).toUpperCase().slice(-4);
+  var o={v:1,n:S.name,a:CFG.title,at:at,s:secs,acc:acc,pr:pr,pass:pass?1:0,pc:pc};
+  var lines=[CFG.title+' results','Student: '+S.name,'Activity: '+CFG.title,'Date: '+new Date(S.t1).toLocaleString(),'Time: '+Math.floor(secs/60)+' min '+(secs%60)+' sec'];
+  S.L.forEach(function(lv,i){
+    o[LKEY[lv.key]]={m:lv.misses,h:lv.hints,sh:lv.shown,n:lv.items.length,it:lv.items.map(function(it){var p=lv.forms[it.form];return [it.f,p?p.first+' '+p.last:'',it.tries,it.hints,it.shown?1:0];})};
+    lines.push('Level '+(i+1)+' ('+INFO[lv.key].title+'): '+lv.items.length+' boxes, '+lv.misses+' missed, '+lv.hints+' hints, '+lv.shown+' shown');
+    lv.items.forEach(function(it){lines.push(itemLine(it,lv));});});
+  lines.push('Score: '+acc+'% ('+(pass?'Passed':'Needs more practice')+', pass mark '+pr+'%)');
+  lines.push('Proof code: '+pc);lines.push('');lines.push('Results code (for staff):');
+  var code='JOB1:'+b64(JSON.stringify(o));lines.push(code);
+  S.res={acc:acc,pass:pass,pc:pc,code:code,report:lines.join('\n'),misses:misses};
+  S.screen='finish';S.newScreen=true;render();
+  tell((friendly?'You finished! ':'Finished. ')+(CFG.showScore?'Your score is '+acc+' percent.':'')+' Now send your results to staff.');
+  if(CFG.embedded){try{W.parent.postMessage({type:'job1-result',code:code},'*');}catch(e){}}}
+function copyText(t,btn){function ok(){btn.textContent='✓ Copied';tell('Copied.');}
+  function fb(){var ta=h('textarea',{style:'position:fixed;left:-9999px'});ta.value=t;D.body.appendChild(ta);ta.select();try{D.execCommand('copy');ok();}catch(e){tell('Could not copy. Use Save results file.');}D.body.removeChild(ta);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();}
+function viewFinish(){var R=S.res,subj=(CFG.subject||CFG.title+' results')+' - '+S.name,to=CFG.email||'';
+  var gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(R.report);
+  var mailto='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(R.report);
+  var cbtn=h('button',{type:'button',class:'btn','data-k':'copy',onclick:function(){copyText(R.report,cbtn);}},E('📋 ')+'Copy results');
+  main.appendChild(h('div',{class:'box'},
+    h('div',{class:'row between'},h('h2',null,friendly?'🎉 You finished!':'Finished'),spk(function(){return (friendly?'You finished! ':'Finished. ')+(CFG.showScore?'Your score is '+R.acc+' percent. ':'')+'Now send your results to staff.';},'results')),
+    h('p',null,(friendly?'Good work, ':'Done, ')+S.name+'.'),
+    CFG.showScore?h('p',null,h('span',{class:'score'},'Score: '+R.acc+'%'),'  ',h('strong',{style:'color:'+(R.pass?'#1f7a45':'#b3261e')},R.pass?'✓ Passed':'Needs more practice')):null,
+    h('ul',{class:'sumlist'},S.L.map(function(lv,i){return h('li',null,h('strong',null,lvTitle(i)+': '),lv.items.length+' boxes, '+lv.misses+(lv.misses===1?' miss':' misses')+', '+lv.hints+(lv.hints===1?' hint':' hints'));})),
+    h('p',null,'Proof code: ',h('strong',{style:'font-family:Verdana,sans-serif'},R.pc))));
+  main.appendChild(h('div',{class:'box'},h('h3',null,'Send your results to staff'),
+    h('div',{class:'row'},
+      h('a',{class:'btn main',href:gmail,target:'_blank',rel:'noopener','data-k':'gmail',style:'text-decoration:none;display:inline-flex;align-items:center'},E('📧 ')+'Send with Gmail'),
+      h('a',{class:'btn',href:mailto,style:'text-decoration:none;display:inline-flex;align-items:center'},'Email app'),
+      cbtn,
+      h('button',{type:'button',class:'btn',onclick:function(){var b=new Blob([R.report],{type:'text/plain'}),a=h('a',{href:URL.createObjectURL(b),download:'job-application-results-'+S.name.replace(/[^a-z0-9]+/gi,'-')+'.txt'});D.body.appendChild(a);a.click();D.body.removeChild(a);tell('Saved.');}},E('💾 ')+'Save results file')),
+    h('p',{class:'note'},'Gmail needs internet. No internet? Use Copy or Save.'),
+    h('details',null,h('summary',null,'See the full report'),h('pre',{class:'rep'},R.report)),
+    h('div',{class:'row',style:'margin-top:12px'},h('button',{type:'button',class:'btn',onclick:function(){fresh();S.screen='start';S.res=null;S.newScreen=true;render();}},'Start over'))));}
+
+fresh();S.newScreen=false;render();
+if(CFG.timer)setInterval(function(){var t=D.getElementById('tmr');if(t&&S.screen==='level')t.textContent=E('⏱ ')+clock();},1000);
+W.addEventListener('pagehide',stopTalk);
+})({"title":"Job Application Basics","directions":"Fill out a job application. Find each answer and put it in the right box.","levels":{"wb":true,"type":true,"own":true},"fields":["first","last","street","city","state","zip","phone","avail","ecName","ecRel","ecPhone"],"fieldDefs":[{"k":"first","label":"First name","card":"name","ex":"Sam","hint":"Look at \"Name\" on the card. The first name is the first word."},{"k":"last","label":"Last name","card":"name","ex":"Lee","hint":"Look at \"Name\" on the card. The last name is the last word."},{"k":"street","label":"Street address","card":"street","ex":"412 Oak Street","hint":"Look at \"Street address\" on the card. It has a house number and a street name."},{"k":"city","label":"City","card":"city","ex":"Lansing","hint":"Look at \"City\" on the card. A city is a town, like Lansing."},{"k":"state","label":"State","card":"state","ex":"MI","hint":"Look at \"State\" on the card. Michigan is written MI."},{"k":"zip","label":"ZIP code","card":"zip","ex":"48906","hint":"Look at \"ZIP code\" on the card. It has 5 numbers."},{"k":"phone","label":"Phone number","card":"phone","ex":"(517) 555-0142","hint":"Look at \"Phone\" on the card. Use the person's own phone, not the reference phone. It has 10 numbers."},{"k":"avail","label":"Days and times you can work","card":"avail","ex":"","hint":"Look at \"Can work\" on the card. Tap each day and time they can work. Morning is before lunch. Afternoon is after lunch. Evening is after dinner."},{"k":"ecName","label":"Reference name","card":"ecName","ex":"Maria Lopez","hint":"Look at \"Reference\" on the card. A reference is someone who can tell a boss you are a good worker. Use their full name."},{"k":"ecRel","label":"How they know you","card":"ecRel","ex":"Job coach","hint":"Look at \"Relationship\" on the card. It tells how the reference knows the person, like Teacher or Job coach."},{"k":"ecPhone","label":"Reference phone","card":"ecPhone","ex":"(517) 555-0199","hint":"Look at \"Reference phone\" on the card. Use the reference's phone, not the person's own phone."}],"avail":{"wk_am":{"text":"Monday to Friday, mornings","slots":["Mon-0","Tue-0","Wed-0","Thu-0","Fri-0"]},"wk_pm":{"text":"Monday to Friday, afternoons","slots":["Mon-1","Tue-1","Wed-1","Thu-1","Fri-1"]},"wk_all":{"text":"Monday to Friday, mornings and afternoons","slots":["Mon-0","Mon-1","Tue-0","Tue-1","Wed-0","Wed-1","Thu-0","Thu-1","Fri-0","Fri-1"]},"mwf":{"text":"Monday, Wednesday and Friday, mornings","slots":["Mon-0","Wed-0","Fri-0"]},"tth":{"text":"Tuesday and Thursday, afternoons and evenings","slots":["Tue-1","Tue-2","Thu-1","Thu-2"]},"eve":{"text":"Monday to Thursday, evenings","slots":["Mon-2","Tue-2","Wed-2","Thu-2"]},"we":{"text":"Saturday and Sunday, any time","slots":["Sat-0","Sat-1","Sat-2","Sun-0","Sun-1","Sun-2"]},"aft":{"text":"Every day, afternoons","slots":["Mon-1","Tue-1","Wed-1","Thu-1","Fri-1","Sat-1","Sun-1"]}},"people":[{"use":true,"first":"Sam","last":"Lee","street":"412 Oak Street","city":"Lansing","state":"MI","zip":"48906","phone":"517-555-0142","avail":"wk_am","ecName":"Maria Lopez","ecRel":"Job coach","ecPhone":"517-555-0199"},{"use":true,"first":"Jordan","last":"Brooks","street":"88 Maple Avenue","city":"Grand Rapids","state":"MI","zip":"49503","phone":"616-555-0117","avail":"mwf","ecName":"Dana Price","ecRel":"Teacher","ecPhone":"616-555-0163"},{"use":true,"first":"Alex","last":"Rivera","street":"1503 Pine Road","city":"Kalamazoo","state":"MI","zip":"49007","phone":"269-555-0128","avail":"tth","ecName":"Luis Ortega","ecRel":"Former boss","ecPhone":"269-555-0184"},{"use":true,"first":"Taylor","last":"Green","street":"27 Lake Drive","city":"Traverse City","state":"MI","zip":"49684","phone":"231-555-0136","avail":"we","ecName":"Pat Kim","ecRel":"Coach","ecPhone":"231-555-0172"},{"use":true,"first":"Morgan","last":"Davis","street":"960 Elm Court","city":"Flint","state":"MI","zip":"48503","phone":"810-555-0151","avail":"wk_all","ecName":"Devon Walsh","ecRel":"Coworker","ecPhone":"810-555-0107"},{"use":true,"first":"Casey","last":"Nguyen","street":"314 Cedar Lane","city":"Ann Arbor","state":"MI","zip":"48104","phone":"734-555-0190","avail":"eve","ecName":"Linh Tran","ecRel":"Teacher","ecPhone":"734-555-0125"},{"use":true,"first":"Jamie","last":"Carter","street":"52 River Street","city":"Saginaw","state":"MI","zip":"48601","phone":"989-555-0113","avail":"aft","ecName":"Robin Hayes","ecRel":"Volunteer leader","ecPhone":"989-555-0148"},{"use":true,"first":"Riley","last":"Johnson","street":"705 Birch Avenue","city":"Detroit","state":"MI","zip":"48226","phone":"313-555-0168","avail":"wk_pm","ecName":"Terry Adams","ecRel":"Job coach","ecPhone":"313-555-0131"}],"wbForms":1,"wbBank":3,"typeForms":1,"kb":"qwerty","look":"friendly","read":"tap","rate":0.85,"size":"large","hints":true,"showMe":true,"showScore":true,"timer":false,"pass":80,"email":"","subject":"Job Application Basics results","sig":"base-v2","embedded":false});</script></body></html>
